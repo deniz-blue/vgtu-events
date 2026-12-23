@@ -7,6 +7,7 @@ import { eventTimeSpan, type TimeSpan } from "./dates";
 import { toJsonFeed } from "./feed";
 import { renderPage } from "./page";
 import { DEFAULT_FETCH_BUDGET, scrape } from "./scrape";
+import { eventPath } from "./slug";
 import { readEvents, writeEvents, type EventEntry } from "./storage";
 
 type Env = {
@@ -159,7 +160,7 @@ app.get(INDEX_PATH, async (c) => {
 			...(stored?.updated ? { updatedAt: stored.updated } : {}),
 			total: listed.length,
 			items: page.map(({ slug, entry }) => ({
-				href: `/e/${slug}.evnt.json`,
+				href: eventPath(slug),
 				name: entry.data.name,
 				updatedAt: entry.updated,
 				etag: `"${entry.etag}"`,

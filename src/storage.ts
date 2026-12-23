@@ -1,4 +1,5 @@
 import type { OpenEvnt } from "@evnt/types";
+import { decodeSlug } from "./slug";
 
 export interface EventEntry {
 	data: OpenEvnt;
@@ -44,7 +45,12 @@ export interface EventIndex {
 
 export const readEvents = async (kv: KVNamespace): Promise<EventIndex | null> => {
 	const raw = await kv.get("events");
-	return raw ? (JSON.parse(raw) as EventIndex) : null;
+	if (!raw) return null;
+	const index = JSON.parse(raw) as EventIndex;
+	const events = Object.fromEntries(
+		Object.entries(index.events).map(([slug, entry]) => [decodeSlug(slug), entry]),
+	);
+	return { ...index, events };
 };
 
 export const writeEvents = async (kv: KVNamespace, data: EventIndex): Promise<void> => {

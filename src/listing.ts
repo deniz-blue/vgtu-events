@@ -1,4 +1,5 @@
 import { decodeEntities, stripTags } from "./html";
+import { decodeSlug } from "./slug";
 
 export type Language = "en" | "lt";
 
@@ -35,7 +36,7 @@ const LAZY_IMAGE = /<img[^>]*\sdata-src="([^"]+)"/;
 const EAGER_IMAGE = /<img[^>]*\ssrc="(https?:\/\/[^"]+)"/;
 const IMAGE_ALT = /<img[^>]*\salt="([^"]*)"/;
 
-const slugOf = (url: string): string => url.replace(/\/+$/, "").split("/").pop() ?? "";
+const slugOf = (url: string): string => decodeSlug(url.replace(/\/+$/, "").split("/").pop() ?? "");
 
 /** WordPress serves a resized copy per breakpoint; the original names the upload. */
 const imageKeyOf = (url: string): string =>

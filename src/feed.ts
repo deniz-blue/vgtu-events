@@ -1,6 +1,7 @@
 import type { OpenEvnt } from "@evnt/types";
 import { EmojiFormatter, PlainTextFormatter } from "@evnt/pretty";
 import { timeSpanOf } from "./dates";
+import { eventPath } from "./slug";
 
 interface JsonFeedItem {
 	id: string;
@@ -49,7 +50,7 @@ export const toJsonFeed = (
 
 		return {
 			id: slug,
-			url: `${baseUrl}/e/${slug}.evnt.json`,
+			url: `${baseUrl}${eventPath(slug)}`,
 			title: event.name["en"] ?? event.name["lt"] ?? "Untitled Event",
 			content_text: formatter.formatEvent(event),
 			date_published: new Date(start?.start ?? Date.now()).toISOString(),

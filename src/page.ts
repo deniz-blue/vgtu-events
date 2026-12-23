@@ -1,6 +1,7 @@
 import type { Translations } from "@evnt/types";
 import { TAGS_COMPONENT_TYPE } from "./convert";
 import { escapeHtml } from "./html";
+import { eventPath } from "./slug";
 import type { EventEntry } from "./storage";
 
 const EVENTSLINK_BASE = "https://eventsl.ink/e";
@@ -45,7 +46,7 @@ const renderEvent = (
 	{ slug, entry }: PageEvent,
 	instant: number | null,
 ): string => {
-	const eventUrl = `${origin}/e/${slug}.evnt.json`;
+	const eventUrl = `${origin}${eventPath(slug)}`;
 	const openUrl = `${EVENTSLINK_BASE}?url=${encodeURIComponent(eventUrl)}`;
 	const where = preferred(entry.data.venue?.name);
 	const tags = tagsOf(entry);
