@@ -35,6 +35,8 @@ const TITLE = /class="heading-4[^"]*"[^>]*>([\s\S]*?)<\/div>/;
 const LAZY_IMAGE = /<img[^>]*\sdata-src="([^"]+)"/;
 const EAGER_IMAGE = /<img[^>]*\ssrc="(https?:\/\/[^"]+)"/;
 const IMAGE_ALT = /<img[^>]*\salt="([^"]*)"/;
+/** W3 Total Cache appends `?x` and a number to media URLs, and the number changes over time. */
+const CACHE_NUMBER = /\?x\d+$/;
 
 const slugOf = (url: string): string => decodeSlug(url.replace(/\/+$/, "").split("/").pop() ?? "");
 
@@ -53,7 +55,8 @@ export const parseCards = (html: string, language: Language): EventCard[] => {
 		const link = LINK.exec(block);
 		if (!dates?.[1] || !dates[2] || !link?.[1]) continue;
 
-		const image = LAZY_IMAGE.exec(block)?.[1] ?? EAGER_IMAGE.exec(block)?.[1] ?? null;
+		const imageSource = LAZY_IMAGE.exec(block)?.[1] ?? EAGER_IMAGE.exec(block)?.[1];
+		const image = imageSource?.replace(CACHE_NUMBER, "") ?? null;
 		const alt = IMAGE_ALT.exec(block)?.[1];
 		const title = TITLE.exec(block)?.[1];
 
